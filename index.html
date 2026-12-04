@@ -1,536 +1,706 @@
 <!DOCTYPE html>
-<html dir="ltr" lang="zh-CN">
+<html lang="zh-CN">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-    <title>房贷计算器2026年 - 房贷计算在线工具</title>
-    <meta name="keywords" content="贷款计算器在线工具,LPR,公积金贷款计算器,房贷计算器2026,商贷计算器,loan,房贷利率计算器,等额本息计算器,等额本金计算器,提前还款房贷计算器,房贷计算器在线计算"/>
-    <meta name="description"
-          content="房贷计算器2026在线免费工具,提供2026房贷利率和房贷计算公式,包含购房贷款计算器、LPR、loan、等额本息计算器、房贷利率计算器、商贷计算器、公积金贷款计算器、提前还款计算器等"/>
-    <meta name="viewport"
-          content="width=device-width,initial-scale=1.0,maximum-scale=5.0,minimum-scale=1.0,user-scalable=yes"/>
-    <link rel="icon" sizes="114x114" href="images/favicon.png">
-    <link rel="stylesheet" type="text/css" href="./css/my-common.min.css"/>
-    <link rel="stylesheet" type="text/css" href="./css/my-houseloan.min.css"/>
-    <script type="text/javascript" src="./js/zepto.min.js"></script>
-    <script type="text/javascript" src="./js/houseloan_calculator.js"></script>
-    <script src="./js/common_tpl.js" type="text/javascript"></script>
- 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8310917350245495"
-     crossorigin="anonymous"></script>
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "name": "房贷计算器工具",
-          "applicationCategory": "FinanceApplication",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.3",
-            "ratingCount": "8864"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0"
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>LED专业商城 | 100款爆款LED灯 智能照明解决方案</title>
+    <!-- Font Awesome 6 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-    </script>
 
+        body {
+            width: 1800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            overflow-x: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
 
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
 
+        /* ----- 顶部灰色导航栏 改为品牌绿色 (眉头绿色填充) ----- */
+        .top-nav {
+            background-color: #2e7d32;
+            border-bottom: 1px solid #1b5e20;
+            height: 46px;
+            line-height: 46px;
+            font-size: 14px;
+            color: white;
+            width: 100%;
+        }
+        .top-nav-container {
+            width: 1800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 28px;
+        }
+        .top-nav a {
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .top-nav a:hover {
+            color: #e8f5e9;
+            text-decoration: underline;
+        }
 
+        /* ----- 第二行：logo + 搜索框 ----- */
+        .logo-search-row {
+            width: 1800px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            background-color: #2e7d32;
+            border-bottom: 1px solid #1b5e20;
+        }
+        .logo-area {
+            width: 1000px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .logo-area img {
+            width: 800px;
+            height: 280px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .search-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 48px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 560px;
+            overflow: hidden;
+            border: 1px solid #c8e6c9;
+        }
+        .search-input {
+            width: 420px;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            color: #1f2a1b;
+        }
+        .green-search-btn {
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 48px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .green-search-btn:hover {
+            background-color: #0f4d13;
+            transform: scale(0.97);
+        }
 
+        /* =============== 全新多级下拉菜单 (原有灰色分类区域升级) =============== */
+        .quick-cats {
+            width: 1800px;
+            background-color: #fefefe;
+            border-bottom: 1px solid #eaeaea;
+            position: relative;
+            z-index: 100;
+        }
+        .mega-menu-nav {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 42px;
+            padding: 12px 20px;
+            margin: 0;
+            list-style: none;
+        }
+        .mega-menu-nav > li {
+            position: relative;
+            list-style: none;
+        }
+        .mega-menu-nav > li > a {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e2f;
+            padding: 6px 0;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+        }
+        .mega-menu-nav > li > a:hover {
+            color: #2e7d32;
+        }
+        /* 下拉面板通用 */
+        .dropdown-panel {
+            position: absolute;
+            top: 38px;
+            left: -20px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+            min-width: 280px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s ease;
+            z-index: 200;
+            border: 1px solid #e9ecef;
+            pointer-events: none;
+        }
+        .mega-menu-nav > li:hover .dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        /* 商业照明面板 宽屏网格 */
+        .commerce-panel {
+            width: 1100px;
+            left: -180px;
+            padding: 24px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 30px;
+            background: #fff;
+        }
+        .commerce-item {
+            position: relative;
+            padding: 5px 0;
+        }
+        .commerce-item > .item-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1b5e20;
+            background: #f0f7f0;
+            padding: 6px 12px;
+            border-radius: 30px;
+            margin-bottom: 6px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .commerce-item .sub-right-menu {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            min-width: 200px;
+            padding: 12px 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.15s;
+            z-index: 300;
+            border: 1px solid #dee2e6;
+            margin-left: 8px;
+        }
+        .commerce-item:hover .sub-right-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .sub-right-menu a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 13px;
+            color: #2c3e2f;
+            border-radius: 20px;
+        }
+        .sub-right-menu a:hover {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        /* 家居照明面板 特殊多区块 */
+        .home-panel {
+            width: 980px;
+            left: -280px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px 24px;
+            background: #fff;
+        }
+        .home-category {
+            background: #fafafc;
+            border-radius: 18px;
+            padding: 12px;
+            position: relative;
+        }
+        .home-category-title {
+            font-weight: 800;
+            font-size: 16px;
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+            padding-left: 12px;
+            margin-bottom: 12px;
+        }
+        .home-submenu {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            border-radius: 18px;
+            min-width: 210px;
+            padding: 12px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.15s;
+            z-index: 350;
+            border: 1px solid #e0e0e0;
+            margin-left: 10px;
+        }
+        .home-category:hover .home-submenu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .home-submenu a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 13px;
+            color: #1e2a1b;
+            border-radius: 20px;
+        }
+        .home-submenu a:hover {
+            background: #e8f5e9;
+        }
+        /* 晶品系列面板 */
+        .jingpin-panel {
+            width: 280px;
+            left: 0;
+            padding: 16px;
+        }
+        .jingpin-panel a, .lantub-panel a, .regular-panel a {
+            display: block;
+            padding: 8px 14px;
+            font-size: 14px;
+            color: #2c3e2f;
+            border-radius: 28px;
+            transition: 0.1s;
+        }
+        .jingpin-panel a:hover, .lantub-panel a:hover, .regular-panel a:hover {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+        /* 蓝图系列面板 */
+        .lantub-panel {
+            width: 300px;
+            left: 0;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        /* 常规灯具面板 */
+        .regular-panel {
+            width: 220px;
+            left: 0;
+            padding: 16px;
+        }
 
+        /* 右侧二级菜单通用美化 */
+        .sub-right-menu {
+            list-style: none;
+        }
+        .sub-right-menu a i {
+            width: 24px;
+            margin-right: 8px;
+            color: #5c6bc0;
+        }
+        .commerce-item .item-title i {
+            margin-right: 8px;
+        }
+
+        /* 原有场景分类保持不变 */
+        .scene-cats-section {
+            width: 1800px;
+            padding: 16px 20px 12px 20px;
+            background: #ffffff;
+            border-bottom: 1px solid #eee;
+        }
+        .scene-cats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 36px;
+            justify-content: flex-start;
+        }
+        .scene-cats-list a {
+            font-size: 15px;
+            color: #2c3e2f;
+            font-weight: 500;
+            background: #f8f9fa;
+            padding: 6px 18px;
+            border-radius: 30px;
+            transition: 0.2s;
+            border: 1px solid #e9ecef;
+        }
+        .scene-cats-list a:hover {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        /* 轮播图区域 */
+        .carousel-container {
+            width: 1800px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1e1e;
+        }
+        .carousel-slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        .slide.active { opacity: 1; z-index: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            font-size: 26px;
+        }
+        .btn-left { left: 24px; }
+        .btn-right { right: 24px; }
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            z-index: 20;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .dot.active-dot { background-color: #2e7d32; width: 28px; border-radius: 20px; }
+
+        /* 产品展示区 100款爆款LED */
+        .products-section {
+            width: 1800px;
+            padding: 48px 20px 60px;
+            background-color: #fafbfc;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2a1b;
+            margin-bottom: 30px;
+            border-left: 6px solid #2e7d32;
+            padding-left: 12px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 28px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 16px 28px rgba(0,0,0,0.12); }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background-color: #eef2f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+        }
+        .product-info { padding: 18px 16px 20px; flex: 1; display: flex; flex-direction: column; }
+        .product-name { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #1f2a1b; min-height: 44px; }
+        .product-price { font-size: 22px; font-weight: 700; color: #d32f2f; margin: 8px 0 4px; }
+        .sold-count {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 4px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f8f9fa;
+            padding: 4px 10px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+        .buy-btn {
+            background-color: #2e7d32;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: fit-content;
+        }
+        .buy-btn:hover { background-color: #1b5e20; transform: scale(0.96); }
+        .hot-badge { font-size: 12px; background: #ff5722; color: white; border-radius: 20px; padding: 2px 12px; display: inline-block; margin-bottom: 8px; font-weight: 600; width: fit-content; }
+        .footer {
+            width: 1800px;
+            background-color: #1e2a1b;
+            color: #ddd;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer a { color: #bbb; margin: 0 12px; }
+        .footer a:hover { color: #8bc34a; }
+    </style>
 </head>
 <body>
-<div class="header">
-    <div class="container">
-        <div class="logo">
-            <a href="/"><img src="./images/logo.png" style="width: 240px;height: 60px;" title="房贷计算器"></a>
+
+<div class="top-nav">
+    <div class="top-nav-container">
+        <a href="#"><i class="far fa-user-circle"></i> 会员注册</a>
+        <a href="#"><i class="fas fa-sign-in-alt"></i> 会员登录</a>
+        <a href="#"><i class="fas fa-clipboard-list"></i> 我的订单</a>
+        <a href="#"><i class="fas fa-headset"></i> 在线客服</a>
+        <a href="#"><i class="fas fa-handshake"></i> 代理合作</a>
+        <a href="#"><i class="fas fa-download"></i> 软件下载</a>
+        <a href="#"><i class="fas fa-life-ring"></i> 售后服务</a>
+    </div>
+</div>
+
+<div class="logo-search-row">
+    <div class="logo-area">
+        <img src="../images/logo/800-280.png" alt="买灯网 LED商城" onerror="this.onerror=null; this.src='https://placehold.co/800x280?text=LED+专业商城&bg_color=2e7d32&text_color=white&font=montserrat';">
+    </div>
+    <div class="search-wrapper">
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="搜索100款爆款LED灯｜商业照明｜智能灯具...">
+            <button class="green-search-btn" id="searchButton"><i class="fas fa-search"></i> 搜索</button>
         </div>
     </div>
 </div>
-<div class="container">
-    <div class="calculator">
-        <div view="calc_input" style="display:block;">
-            <div class="ui-bar" skin="title">
-                <at class="title">
-                    房贷计算器2026
-                    <div class="right">
-                        <a class="ui-btn" skin="blue mini i-home" href="/"></a>
-                    </div>
-                </at>
-            </div>
-            <nav class="switch-tabs big-switch-tabs">
-                <ul style="cursor: pointer;">
-                    <li id="business_calc" class="tab select-tab">
-                        <div>商业贷款计算器</div>
-                    </li>
-                    <li id="PAF_calc" class="tab normal-tab">
-                        <div>公积金贷款计算器</div>
-                    </li>
-                    <li id="mix_calc" class="tab normal-tab">
-                        <div>组合贷款计算器</div>
-                    </li>
-                </ul>
-            </nav>
-            <div class="input-fields" wrap="h10">
-                <ul>
-                    <li id="business_sum_line" class="field-wrap">
-                        <label>商业贷款</label>
-                        <div class="field">
-                            <div class="ui-text" data-tail="万元">
-                                <input type="number" id="business_sum" value="100"></div>
-                        </div>
-                    </li>
-                    <li id="PAF_sum_line" class="field-wrap" style="display:none">
-                        <label>公积金贷款</label>
-                        <div class="field">
-                            <div class="ui-text" data-tail="万元">
-                                <input type="number" id="PAF_sum" value="80"></div>
-                        </div>
-                    </li>
-                    <li class="field-wrap">
-                        <label>贷款期限</label>
-                        <div class="field">
-                            <div class="ui-select">
-                                <div class="value-bar">
-                                    <span id="loan_period_select_bar" class="text" value="20">20年（240期）</span>
-                                    <span class="icon-sps tail-icon"></span>
-                                </div>
-                                <select id="loan_period_select">
-                                    <option value="0">半年（6期）</option>
-                                    <option value="1">1年（12期）</option>
-                                    <option value="2">2年（24期）</option>
-                                    <option value="3">3年（36期）</option>
-                                    <option value="4">4年（48期）</option>
-                                    <option value="5">5年（60期）</option>
-                                    <option value="6">6年（72期）</option>
-                                    <option value="7">7年（84期）</option>
-                                    <option value="8">8年（96期）</option>
-                                    <option value="9">9年（108期）</option>
-                                    <option value="10">10年（120期）</option>
-                                    <option value="11">11年（132期）</option>
-                                    <option value="12">12年（144期）</option>
-                                    <option value="13">13年（156期）</option>
-                                    <option value="14">14年（168期）</option>
-                                    <option value="15">15年（180期）</option>
-                                    <option value="16">16年（192期）</option>
-                                    <option value="17">17年（204期）</option>
-                                    <option value="18">18年（216期）</option>
-                                    <option value="19">19年（228期）</option>
-                                    <option value="20" selected="selected">20年（240期）</option>
-                                    <option value="21">21年（252期）</option>
-                                    <option value="22">22年（264期）</option>
-                                    <option value="23">23年（276期）</option>
-                                    <option value="24">24年（288期）</option>
-                                    <option value="25">25年（300期）</option>
-                                    <option value="26">26年（312期）</option>
-                                    <option value="27">27年（324期）</option>
-                                    <option value="28">28年（336期）</option>
-                                    <option value="29">29年（348期）</option>
-                                    <option value="30">30年（360期）</option>
-                                </select>
-                            </div>
-                        </div>
-                    </li>
-                    <li id="business_rate_select_line" class="field-wrap">
-                        <label>商贷利率</label>
-                        <div class="field long-field" id="business_rate_select_field">
-                            <div class="ui-select">
-                                <div class="value-bar">
-                                    <span id="business_rate_select_bar" class="text" value="12">最新基准利率</span>
-                                    <span class="icon-sps tail-icon"></span>
-                                </div>
-                                <select id="business_rate_select" input-method="auto">
-                                    <option value="-1">手动输入</option>
-                                    <option value="12" data-key="18-1-1" selected="selected">最新基准利率</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="field short-field" id="business_discount_field">
-                            <div class="ui-select">
-                                <div class="value-bar">
-                                    <span id="business_discount_bar" class="text" data-discount="1.0">无折扣</span>
-                                    <span class="icon-sps tail-icon"></span>
-                                </div>
-                                <select id="business_discount">
-                                    <option value="0" data-discount="1.0" selected="selected">无折扣</option>
-                                    <option value="10" data-discount="1.2">1.2倍</option>
-                                    <option value="9" data-discount="1.15">1.15倍</option>
-                                    <option value="8" data-discount="1.1">1.1倍</option>
-                                    <option value="7" data-discount="1.05">1.05倍</option>
-                                    <option value="6" data-discount="0.95">95折</option>
-                                    <option value="5" data-discount="0.9">9折</option>
-                                    <option value="4" data-discount="0.85">85折</option>
-                                    <option value="3" data-discount="0.8">8折</option>
-                                    <option value="2" data-discount="0.75">75折</option>
-                                    <option value="1" data-discount="0.7">7折</option>
-                                </select>
-                            </div>
-                        </div>
-                    </li>
-                    <li id="business_rate_value_line" class="field-wrap">
-                        <label></label>
-                        <div class="field">
-                            <div class="ui-text rate-text" data-tail="%">
-                                <input type="number" id="business_rate" value="4.2"></div>
-                        </div>
-                    </li>
-                    <li id="PAF_rate_line" class="field-wrap" style="display:none">
-                        <label>公积金利率</label>
-                        <div class="field long-field">
-                            <div class="ui-select">
-                                <div class="value-bar">
-                                    <span id="PAF_rate_select_bar" class="text" value="12">最新基准利率</span>
-                                    <span class="icon-sps tail-icon"></span>
-                                </div>
-                                <select id="PAF_rate_select" input-method="auto">
-                                    <option value="-1">手动输入</option>
-                                    <option value="12" data-key="18-1-1" selected="selected">最新基准利率</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="field short-field">
-                            <div class="ui-text" data-tail="%">
-                                <input type="number" id="PAF_rate" value="3.25"></div>
-                        </div>
-                    </li>
-                    <li class="field-wrap">
-                        <label>还款方式</label>
-                        <div class="field mid-field">
-                            <label class="repay-method">
-                                <input type="radio" name="repayType" id="repay_radio1" value="1" checked="checked">&nbsp;等额本息</label>
-                        </div>
-                        <div class="field mid-field">
-                            <label class="repay-method">
-                                <input type="radio" name="repayType" id="repay_radio2" value="2">&nbsp;等额本金</label>
-                        </div>
-                    </li>
-                </ul>
-                <div class="calbtn-wrap">
-                    <a id="calculate" class="ui-btn" skin="blue full">计&nbsp;算</a>
-                </div>
-            </div>
-            <div wrap="t15">
 
-
-                <div class="use-help">
-                    <p>
-                        买房是人生中的大事，选择合适的房贷是关键。房贷计算器官网开发的房贷计算器2026是一款非常受欢迎的工具，每天超过88万人使用它来计算和咨询房屋贷款，包括提前还款计算器和公积金贷款计算器。无论您是想要了解房贷利率、首付比例、贷款期限等，房贷计算器都能为您提供详细的数据和计算结果。此外，如果您在线咨询贷款时遇到任何问题或疑虑，也可以使用贷款计算器进行详细咨询和了解。总之，选择合适的房贷产品，根据自己的实际情况选择最合适的还款方式，合理规划自己的财务，是买房前必须要做的一项重要准备工作。                    </p>
-                </div>
-                <div id="business_atc_recmd_mod" style="display:block;">
-                    <div>
-                        <div class="mod-tit" wrap="h15 b10">
-                            <p>房贷知识</p>
-                        </div>
-                        <div class="ui-list">
-                            <a class="list-item" href="./post/1.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">买房按揭办不下来能退首付吗？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/2.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">还房贷，等额本金和等额本息哪个好？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/3.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">公积金贷款计算器告诉你公积金和住房补贴有什么不同</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/4.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">房贷还不上怎么办？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div id="PAF_atc_recmd_mod" class="hide">
-                    <div>
-                        <div class="mod-tit" wrap="h15 b10">
-                            <p>房贷知识</p>
-                        </div>
-                        <div class="ui-list">
-                            <a class="list-item" href="./post/1.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">买房按揭办不下来能退首付吗？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/2.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">还房贷，等额本金和等额本息哪个好？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/3.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">公积金贷款计算器告诉你公积金和住房补贴有什么不同</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/4.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">房贷还不上怎么办？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<!-- 重构灰色区域：超强三级下拉菜单 -->
+<div class="quick-cats">
+    <ul class="mega-menu-nav">
+        <!-- 商业照明 -->
+        <li>
+            <a href="#"><i class="fas fa-store"></i> 商业照明</a>
+            <div class="dropdown-panel commerce-panel">
+                <!-- 按照需求，生成所有子项及右侧二级 -->
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-lightbulb"></i> 光源</span><div class="sub-right-menu"><a href="#">灯泡</a><a href="#">烛泡</a><a href="#">T5直管</a><a href="#">T8直管</a><a href="#">柱形泡</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-tape"></i> 灯带/灯条</span><div class="sub-right-menu"><a href="#">低压灯带</a><a href="#">高压灯带</a><a href="#">灯箱灯条</a><a href="#">灯箱模组</a><a href="#">展柜灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-bolt"></i> 电源</span><div class="sub-right-menu"><a href="#">恒压开关电源</a><a href="#">LED控制装置</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-chart-line"></i> 筒灯</span><div class="sub-right-menu"><a href="#">嵌入式筒灯</a><a href="#">吸顶式筒灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-crosshairs"></i> 射灯</span><div class="sub-right-menu"><a href="#">天花射灯</a><a href="#">导轨射灯</a><a href="#">嵌入式射灯</a><a href="#">吸顶式射灯</a><a href="#">格栅射灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-border-all"></i> 灯盘</span><div class="sub-right-menu"><a href="#">明装灯盘</a><a href="#">嵌装灯盘</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-gripfire"></i> 支架</span><div class="sub-right-menu"><a href="#">一体化支架</a><a href="#">空壳支架</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-stream"></i> 线型照明</span><div class="sub-right-menu"><a href="#">LED线条灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-charging-station"></i> 磁吸灯</span><div class="sub-right-menu"><a href="#">磁吸轨道射灯</a><a href="#">磁吸格栅射灯</a><a href="#">磁吸线条灯</a><a href="#">磁吸导轨条</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-plug"></i> 开关插座</span><div class="sub-right-menu"><a href="#">暗装</a><a href="#">壁脚灯</a><a href="#">地插</a><a href="#">明装</a><a href="#">电工附件</a><a href="#">低压电器</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-microchip"></i> 集成电器</span><div class="sub-right-menu"><a href="#">灯暖</a><a href="#">风暖</a><a href="#">凉霸</a><a href="#">换气扇</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-shield-alt"></i> 智能消防应急</span><div class="sub-right-menu"><a href="#">标志灯类</a><a href="#">照明灯类</a><a href="#">控制器类</a><a href="#">电源类</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-industry"></i> 工业照明</span><div class="sub-right-menu"><a href="#">悬挂灯</a><a href="#">防爆灯</a><a href="#">三防支架</a><a href="#">三防吸顶灯</a><a href="#">洁净灯盘</a><a href="#">洁净支架</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-bus"></i> 市政交通</span><div class="sub-right-menu"><a href="#">区间三防灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-tree"></i> 户外照明</span><div class="sub-right-menu"><a href="#">泛光灯</a><a href="#">罩棚灯</a><a href="#">埋地灯</a><a href="#">路灯</a><a href="#">隧道灯</a><a href="#">投光灯</a><a href="#">线条灯</a><a href="#">洗墙灯</a></div></div>
+                <div class="commerce-item"><span class="item-title"><i class="fas fa-robot"></i> 智能照明</span><div class="sub-right-menu"><a href="#">极智力系统</a><a href="#">CAF</a><a href="#">轻智能</a><a href="#">KNX系统</a></div></div>
             </div>
-        </div>
-        <div class="calc-result hide" view="calc_result">
-            <header class="ui-bar" skin="title">
-                <h1 class="title">计算结果</h1>
-                <div class="left">
-                    <a id="back_to_calc_input" class="ui-btn" skin="mini back" wrap="t5">返回</a>
-                </div>
-            </header>
-            <nav class="switch-tabs">
-                <ul>
-                    <li id="result_tab_1" class="result-tab normal-tab" tab-id="1">
-                        <a href="javascript:void(0)">等额本息</a>
-                    </li>
-                    <li id="result_tab_2" class="result-tab normal-tab" tab-id="2">
-                        <a href="javascript:void(0)">等额本金</a>
-                    </li>
-                </ul>
-            </nav>
-            <div id="result_data_1" class="result-data hide">
-                <ul class="result-list">
-                    <li class="group-tit">还款数据摘要</li>
-                    <li id="business_interest_total_debx" class="hide">
-                        <div class="item-name">商贷利息</div>
-                        <div id="business_interest_total_1" class="item-value"></div>
-                    </li>
-                    <li id="PAF_interest_total_debx" class="hide">
-                        <div class="item-name">公积金利息</div>
-                        <div id="PAF_interest_total_1" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">利息总额</div>
-                        <div id="interest_total_1" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">累计还款总额</div>
-                        <div id="repay_total_1" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">每月月供</div>
-                        <div id="repay_monthly_1" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">最高月付利息</div>
-                        <div id="interest_monthly_1" class="item-value"></div>
-                    </li>
-                </ul>
-                <div class="data-container wid2 clear">
-                    <div class="group-tit">还款数据明细</div>
-                    <table class="data-table table-striped">
-                        <thead>
-                        <tr>
-                            <th>期次</th>
-                            <th>偿还本息</th>
-                            <th>偿还利息</th>
-                            <th>偿还本金</th>
-                            <th>剩余本金</th>
-                        </tr>
-                        </thead>
-                        <tbody id="simple_data_table_1"></tbody>
-                    </table>
-                    <div class="view-more" data-detail="1">
-                        <div class="detail">
-                            <p class="txt">查看更多数据...</p>
-                        </div>
-                        <i data-icon="&gt;"></i>
-                    </div>
-                </div>
+        </li>
+        <!-- 家居照明 复杂多区块 -->
+        <li>
+            <a href="#"><i class="fas fa-home"></i> 家居照明</a>
+            <div class="dropdown-panel home-panel">
+                <div class="home-category"><div class="home-category-title">家居灯饰</div><div class="home-submenu"><a href="#">吊灯</a><a href="#">吸顶灯</a><a href="#">壁灯</a><a href="#">小夜灯</a><a href="#">落地灯</a><a href="#">壁脚灯</a></div></div>
+                <div class="home-category"><div class="home-category-title">家居照明</div><div class="home-submenu"><a href="#">壁灯</a><a href="#">吊灯</a><a href="#">风扇灯</a><a href="#">台灯</a><a href="#">客厅吸顶灯</a><a href="#">卧室吸顶灯</a><a href="#">小吸顶灯</a><a href="#">镜前灯</a></div></div>
+                <div class="home-category"><div class="home-category-title">家居基础</div><div class="home-submenu"><a href="#">筒灯</a><a href="#">射灯</a><a href="#">高压灯带</a><a href="#">光源模组</a><a href="#">厨卫灯</a><a href="#">吸顶灯</a></div></div>
+                <div class="home-category"><div class="home-category-title">电工厨卫</div><div class="home-submenu"><a href="#">开关插座</a><a href="#">风暖浴霸</a></div></div>
+                <div class="home-category"><div class="home-category-title">智能家居</div><div class="home-submenu"><a href="#">极智派</a><a href="#">智能开关</a><a href="#">智能中控</a><a href="#">智能门锁</a><a href="#">感应类</a><a href="#">智能灯具</a><a href="#">智能网关</a></div></div>
+                <div class="home-category"><div class="home-category-title">影领无主灯</div><div class="home-submenu"><a href="#">磁吸灯</a><a href="#">射灯</a><a href="#">格栅射灯</a><a href="#">筒灯</a><a href="#">低压灯带</a><a href="#">电源</a><a href="#">RGB控制器</a></div></div>
             </div>
-            <div id="result_data_2" class="result-data hide">
-                <ul class="result-list">
-                    <li class="group-tit">还款数据摘要</li>
-                    <li id="business_interest_total_debj" class="hide">
-                        <div class="item-name">商贷利息</div>
-                        <div id="business_interest_total_2" class="item-value"></div>
-                    </li>
-                    <li id="PAF_interest_total_debj" class="hide">
-                        <div class="item-name">公积金利息</div>
-                        <div id="PAF_interest_total_2" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">利息总额</div>
-                        <div id="interest_total_2" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">累计还款总额</div>
-                        <div id="repay_total_2" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">最高月供</div>
-                        <div id="repay_monthly_2" class="item-value"></div>
-                    </li>
-                    <li>
-                        <div class="item-name">最高月付利息</div>
-                        <div id="interest_monthly_2" class="item-value"></div>
-                    </li>
-                </ul>
-                <div class="data-container wid2 clear">
-                    <div class="group-tit">还款数据明细</div>
-                    <table class="data-table table-striped">
-                        <thead>
-                        <tr>
-                            <th>期次</th>
-                            <th>偿还本息</th>
-                            <th>偿还利息</th>
-                            <th>偿还本金</th>
-                            <th>剩余本金</th>
-                        </tr>
-                        </thead>
-                        <tbody id="simple_data_table_2"></tbody>
-                    </table>
-                    <div class="view-more" data-detail="2">
-                        <div class="detail">
-                            <p class="txt">查看更多数据...</p>
-                        </div>
-                        <i data-icon="&gt;"></i>
-                    </div>
-                </div>
+        </li>
+        <!-- 晶品系列 -->
+        <li>
+            <a href="#"><i class="fas fa-gem"></i> 晶品系列</a>
+            <div class="dropdown-panel jingpin-panel">
+                <a href="#">LED天花射灯</a><a href="#">LED轨道射灯</a><a href="#">吸顶筒灯</a><a href="#">线性照明</a><a href="#">暗藏照明</a>
             </div>
-            <div class="recal-btn" wrap="h10">
-                <a id="recalculate" class="ui-btn" skin="blue full">重新计算</a>
+        </li>
+        <!-- 蓝图系列 -->
+        <li>
+            <a href="#"><i class="fas fa-drafting-compass"></i> 蓝图系列</a>
+            <div class="dropdown-panel lantub-panel">
+                <a href="#">光源</a><a href="#">支架</a><a href="#">筒灯</a><a href="#">射灯</a><a href="#">厨卫灯</a><a href="#">平板灯</a><a href="#">吸顶灯</a><a href="#">风扇灯</a><a href="#">悬挂灯</a><a href="#">泛光灯</a><a href="#">开关插座</a><a href="#">厨卫电器</a><a href="#">电工胶布</a>
             </div>
-            <div wrap="t15">
-                <div class="use-help">
-                    <p>
-                        2026买房计算月供当然是用房贷计算器官网开发的房贷计算器最新2026,每天超过1611万人在线计算和咨询房屋贷款,包括提前还款计算器和公积金贷款计算器.房贷计算,就用贷款计算器最新2026、房贷计算器2026、公积金贷款计算器。</p>
-                </div>
-                <div id="repay_atc_recmd_mod">
-                    <div>
-                        <div class="mod-tit" wrap="h15 b10">
-                            <p>房贷常识</p>
-                        </div>
-                        <div class="ui-list">
-                            <a class="list-item" href="./post/1.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">买房按揭办不下来能退首付吗？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/2.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">还房贷，等额本金和等额本息哪个好？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/3.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">公积金贷款计算器告诉你公积金和住房补贴有什么不同</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                            <a class="list-item" href="./post/4.html">
-                                <div class="detail" doc="desc">
-                                    <p class="atc-title">房贷还不上怎么办？</p>
-                                </div>
-                                <i data-icon="&gt;"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        </li>
+        <!-- 常规灯具 -->
+        <li>
+            <a href="#"><i class="fas fa-lightbulb"></i> 常规灯具</a>
+            <div class="dropdown-panel regular-panel">
+                <a href="#">球泡灯</a><a href="#">节能灯管</a><a href="#">LED平板灯</a><a href="#">格栅灯</a><a href="#">工矿灯</a>
             </div>
-        </div>
-        <div id="data_detail_bar" class="ui-bar-fixed hide">
-            <header class="ui-bar" skin="title">
-                <h1 class="title">数据明细</h1>
-                <div class="left">
-                    <a id="back_to_calc_result" class="ui-btn" skin="mini back" wrap="t5">返回</a>
-                </div>
-            </header>
-        </div>
-        <div class="data-detail hide" view="data_detail">
-            <div id="data_detail_1" class="data-container wid2 clear hide">
-                <table class="data-table table-striped">
-                    <thead>
-                    <tr>
-                        <th>期次</th>
-                        <th>偿还本息</th>
-                        <th>偿还利息</th>
-                        <th>偿还本金</th>
-                        <th>剩余本金</th>
-                    </tr>
-                    </thead>
-                    <tbody id="standard_data_table_1"></tbody>
-                </table>
-            </div>
-            <div id="data_detail_2" class="data-container wid2 clear hide">
-                <table class="data-table table-striped">
-                    <thead>
-                    <tr>
-                        <th>期次</th>
-                        <th>偿还本息</th>
-                        <th>偿还利息</th>
-                        <th>偿还本金</th>
-                        <th>剩余本金</th>
-                    </tr>
-                    </thead>
-                    <tbody id="standard_data_table_2"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <div class="side">
-        <h3 class="title">房贷常识</h3>
-        <div class="ui-list">
-            <a class="list-item" href="./post/1.html">
-                <div class="detail" doc="desc">
-                    <p class="atc-title">买房按揭办不下来能退首付吗？</p>
-                </div>
-                <i data-icon="&gt;"></i>
-            </a>
-            <a class="list-item" href="./post/2.html">
-                <div class="detail" doc="desc">
-                    <p class="atc-title">还房贷，等额本金和等额本息哪个好？</p>
-                </div>
-                <i data-icon="&gt;"></i>
-            </a>
-            <a class="list-item" href="./post/3.html">
-                <div class="detail" doc="desc">
-                    <p class="atc-title">公积金贷款计算器告诉你公积金和住房补贴有什么不同</p>
-                </div>
-                <i data-icon="&gt;"></i>
-            </a>
-            <a class="list-item" href="./post/4.html">
-                <div class="detail" doc="desc">
-                    <p class="atc-title">房贷还不上怎么办？</p>
-                </div>
-                <i data-icon="&gt;"></i>
-            </a>
-        </div>
-
-        <h3 class="title">友情链接</h3>
-        <div class="links">
-            <a href="https://www.sina.com/" target="_blank">新浪财经</a>
-            <a href="https://fangdai.gitapp.cn" target="_blank">商业贷款计算器</a>
-            <a href="https://tool.gitapp.cn/" target="_blank">在线工具集</a>
-            <a href="https://zaixianps.net/" target="_blank">在线ps</a>
-            <a href="https://cnblogs.com/" target="_blank">博客园</a>
-            <a href="https://finance.yahoo.com/" target="_blank">雅虎财经</a>
-        </div>
-    </div>
-
+        </li>
+    </ul>
 </div>
+
+<!-- 场景分类保持不变 -->
+<div class="scene-cats-section">
+    <div class="scene-cats-list">
+        <a href="#"><i class="fas fa-building"></i> 办公照明</a>
+        <a href="#"><i class="fas fa-chalkboard"></i> 教育照明</a>
+        <a href="#"><i class="fas fa-hospital-user"></i> 医疗照明</a>
+        <a href="#"><i class="fas fa-bus"></i> 市政交通</a>
+        <a href="#"><i class="fas fa-hotel"></i> 酒店照明</a>
+        <a href="#"><i class="fas fa-store"></i> 店铺照明</a>
+        <a href="#"><i class="fas fa-cart-shopping"></i> 超市照明</a>
+        <a href="#"><i class="fas fa-mall"></i> 购物中心</a>
+        <a href="#"><i class="fas fa-industry"></i> 工业照明</a>
+        <a href="#"><i class="fas fa-home"></i> 房地产</a>
+        <a href="#"><i class="fas fa-tree"></i> 户外照明</a>
+    </div>
+</div>
+
+<!-- 轮播图区域 -->
+<div class="carousel-container">
+    <div class="carousel-slides" id="carouselSlides">
+        <div class="slide active"><img src="https://picsum.photos/id/200/1800/500" alt="LED商业照明"></div>
+        <div class="slide"><img src="https://picsum.photos/id/198/1800/500" alt="banner1"></div>
+        <div class="slide"><img src="https://picsum.photos/id/173/1800/500" alt="banner2"></div>
+        <div class="slide"><img src="https://picsum.photos/id/179/1800/500" alt="banner3"></div>
+        <div class="slide"><img src="https://picsum.photos/id/135/1800/500" alt="banner4"></div>
+    </div>
+    <div class="carousel-btn btn-left" id="prevBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="carousel-btn btn-right" id="nextBtn"><i class="fas fa-chevron-right"></i></div>
+    <div class="dots" id="dotsContainer"></div>
+</div>
+
+<div class="products-section">
+    <div class="section-title">💎 100款爆款LED灯 · 全场景甄选爆品 🔥</div>
+    <div class="product-grid" id="productGrid"></div>
+</div>
+
 <div class="footer">
-    &copy; copyright by <a href="#">房贷计算器2026</a> - <a href="https://github.com/geeeeeeeek/fangdai">源码</a>
-    <script>
-    </script>
+    <p>© 2025 买灯网 | 100款爆款LED灯源头直供 专业照明解决方案 全国服务热线 400-882-1688</p>
+    <p style="margin-top: 12px;"><a href="#">关于我们</a> | <a href="#">招商加盟</a> | <a href="#">隐私政策</a> | <a href="#">线下体验店</a></p>
 </div>
+
+<script>
+    // 100款爆款LED灯数据（与原逻辑一样）
+    const seriesList = [
+        { name: "晶品系列", icon: "fa-gem", priceRange: [189, 459] },
+        { name: "蓝图系列", icon: "fa-drafting-compass", priceRange: [229, 629] },
+        { name: "商业照明", icon: "fa-store", priceRange: [79, 389] },
+        { name: "家居照明", icon: "fa-home", priceRange: [99, 499] },
+        { name: "常规灯具", icon: "fa-lightbulb", priceRange: [29, 199] },
+        { name: "户外照明", icon: "fa-solar-panel", priceRange: [149, 699] },
+        { name: "智能照明", icon: "fa-microchip", priceRange: [259, 899] },
+        { name: "办公照明", icon: "fa-building", priceRange: [119, 449] },
+        { name: "教育照明", icon: "fa-chalkboard-user", priceRange: [139, 529] },
+        { name: "医疗照明", icon: "fa-hospital-user", priceRange: [199, 799] }
+    ];
+    const PRODUCTS_PER_SERIES = 10;
+    const productModels = ["超薄全光谱吸顶灯","智能调光磁吸灯","高亮防眩射灯","健康护眼台灯","深杯防眩筒灯","无影线性灯带","智能轨道射灯","雷达感应面板灯","应急消防照明","鳍片工矿灯","明装超薄筒灯","高显格栅灯盘","全密封三防灯","洗墙氛围灯","太阳能一体化壁灯","极简吊线灯","全彩智能球泡","轻奢水晶吊灯","智能镜前灯","橱柜手扫灯","教室护眼灯","黑板专用灯","净化平板灯","高天棚灯","桥梁投光灯"];
+    function getRandomPrice(min,max){ return Math.floor((min + Math.random()*(max-min))/5)*5; }
+    function getRandomSoldCount(){ return Math.floor(Math.random() * 12500) + 300; }
+    function getIconBgStyle(name){ const map={"晶品系列":"linear-gradient(135deg,#e9f7e1,#c8e6c9)","蓝图系列":"linear-gradient(135deg,#e3f2fd,#bbdef5)","商业照明":"linear-gradient(135deg,#fff3e0,#ffe0b2)","家居照明":"linear-gradient(135deg,#fbe9e7,#ffccbc)","常规灯具":"linear-gradient(135deg,#fff8e1,#ffecb3)","户外照明":"linear-gradient(135deg,#e0f7fa,#b2ebf2)","智能照明":"linear-gradient(135deg,#f3e5f5,#e1bee7)","办公照明":"linear-gradient(135deg,#eceff1,#cfd8dc)","教育照明":"linear-gradient(135deg,#e0f2f1,#b2dfdb)","医疗照明":"linear-gradient(135deg,#fce4ec,#f8bbd0)"}; return map[name]||"#f0f4f0";}
+    function getIconColor(name){ const c={"晶品系列":"#2e7d32","蓝图系列":"#1565c0","商业照明":"#e65100","家居照明":"#8d6e63","常规灯具":"#f57c00","户外照明":"#0277bd","智能照明":"#6a1b9a","办公照明":"#455a64","教育照明":"#00695c","医疗照明":"#ad1457"}; return c[name]||"#2e7d32";}
+    function generate100Products(){
+        let products=[];
+        for(let sIdx=0;sIdx<seriesList.length;sIdx++){
+            const series=seriesList[sIdx];
+            for(let i=0;i<PRODUCTS_PER_SERIES;i++){
+                const modelIndex=(sIdx*10+i)%productModels.length;
+                let baseModel=productModels[modelIndex];
+                const suffix=i%3===0?"【旗舰版】":(i%3===1?"【高亮Pro】":"【超值精选】");
+                const productName=`${series.name}·${baseModel} ${suffix}`;
+                const price=getRandomPrice(series.priceRange[0],series.priceRange[1]);
+                const soldCount=getRandomSoldCount();
+                products.push({ id:sIdx*10+i, seriesName:series.name, name:productName, price, soldCount, iconClass:series.icon, isHot:(i%2===0), bgGradient:getIconBgStyle(series.name), iconColor:getIconColor(series.name) });
+            }
+        }
+        return products;
+    }
+    function renderProducts(){
+        const grid=document.getElementById('productGrid');
+        if(!grid) return;
+        const products=generate100Products();
+        grid.innerHTML='';
+        products.forEach(prod=>{
+            const card=document.createElement('div'); card.className='product-card';
+            const imgDiv=document.createElement('div'); imgDiv.className='product-img'; imgDiv.style.background=prod.bgGradient;
+            const icon=document.createElement('i'); icon.className=`fas ${prod.iconClass}`; icon.style.fontSize='58px'; icon.style.color=prod.iconColor;
+            imgDiv.appendChild(icon);
+            const infoDiv=document.createElement('div'); infoDiv.className='product-info';
+            if(prod.isHot){ const badge=document.createElement('div'); badge.className='hot-badge'; badge.innerHTML='<i class="fas fa-fire"></i> 爆款推荐'; infoDiv.appendChild(badge); }
+            else{ const badge=document.createElement('div'); badge.style.cssText='font-size:12px;background:#ffb74d;color:#4e2e00;border-radius:20px;padding:2px 12px;display:inline-block;margin-bottom:8px;'; badge.innerHTML='<i class="fas fa-star"></i> 精选爆品'; infoDiv.appendChild(badge); }
+            const nameSpan=document.createElement('div'); nameSpan.className='product-name'; nameSpan.innerText=prod.name;
+            const priceSpan=document.createElement('div'); priceSpan.className='product-price'; priceSpan.innerHTML=`¥${prod.price} <small>起</small>`;
+            const soldSpan=document.createElement('div'); soldSpan.className='sold-count'; soldSpan.innerHTML=`<i class="fas fa-chart-line"></i> 已售 ${prod.soldCount.toLocaleString()} 件`;
+            const buyBtn=document.createElement('button'); buyBtn.className='buy-btn'; buyBtn.innerHTML='<i class="fas fa-bolt"></i> 立即抢购';
+            buyBtn.onclick=()=>alert(`✨ 已加入购物车：${prod.name}\n🔥 爆款限时特惠 ¥${prod.price}，已售${prod.soldCount.toLocaleString()}件！`);
+            infoDiv.append(nameSpan,priceSpan,soldSpan,buyBtn); card.append(imgDiv,infoDiv); grid.appendChild(card);
+        });
+    }
+    // 轮播图
+    const slides=document.querySelectorAll('.slide'),prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),dotsContainer=document.getElementById('dotsContainer');
+    let current=0,total=slides.length,autoTimer;
+    function goTo(idx){ if(idx<0) idx=total-1; if(idx>=total) idx=0; slides.forEach(s=>s.classList.remove('active')); slides[idx].classList.add('active'); current=idx; document.querySelectorAll('.dot').forEach((d,i)=>{ if(i===current) d.classList.add('active-dot'); else d.classList.remove('active-dot'); }); }
+    function createDots(){ dotsContainer.innerHTML=''; for(let i=0;i<total;i++){ const dot=document.createElement('div'); dot.classList.add('dot'); if(i===current) dot.classList.add('active-dot'); dot.addEventListener('click',()=>{ goTo(i); resetAuto(); }); dotsContainer.appendChild(dot); } }
+    function next(){ goTo(current+1); resetAuto(); }
+    function prev(){ goTo(current-1); resetAuto(); }
+    function resetAuto(){ if(autoTimer) clearInterval(autoTimer); autoTimer=setInterval(next,4000); }
+    if(prevBtn&&nextBtn){ prevBtn.onclick=prev; nextBtn.onclick=next; }
+    if(slides.length){ createDots(); resetAuto(); document.querySelector('.carousel-container')?.addEventListener('mouseenter',()=>clearInterval(autoTimer)); document.querySelector('.carousel-container')?.addEventListener('mouseleave',resetAuto); }
+    const searchBtn=document.getElementById('searchButton'),searchInput=document.querySelector('.search-input');
+    function doSearch(){ const kw=searchInput.value.trim(); alert(kw?`✨ 正在从100款爆款LED灯中搜索 “${kw}” 相关灯具！`:'🔍 请输入关键词，探索智能照明解决方案'); }
+    if(searchBtn){ searchBtn.onclick=doSearch; if(searchInput) searchInput.addEventListener('keypress',e=>{ if(e.key==='Enter') doSearch(); }); }
+    renderProducts();
+    // 所有下拉辅助点击演示
+    document.querySelectorAll('.mega-menu-nav a:not(.dropdown-panel a)').forEach(a=>{ if(a.getAttribute('href')==='#') a.addEventListener('click',e=>{ e.preventDefault(); alert(`「${a.innerText.trim()}」分类含海量爆款灯具，欢迎选购！`); }); });
+</script>
 </body>
 </html>
-
