@@ -1,0 +1,28 @@
+window.langCdns = {
+  "fileNames": {
+    "ar-AR": "ar-AR.23b0e94a7865b9ee.js",
+    "de-DE": "de-DE.97d3d949aa0233bb.js",
+    "en-GB": "en-GB.f7c7c8834fea06d3.js",
+    "en-US": "en-US.b088c4dc806f3b96.js",
+    "es-419": "es-419.b9a5a34f163ddc47.js",
+    "es-ES": "es-ES.054c4859f9c1b5ca.js",
+    "fil-PH": "fil-PH.74fac653d2dfcb20.js",
+    "fr-FR": "fr-FR.95fe029af34b4672.js",
+    "hi-IN": "hi-IN.3bac635efd2c1ee1.js",
+    "id-ID": "id-ID.9427a858f68875a3.js",
+    "it-IT": "it-IT.3b7555af4724d40d.js",
+    "ja-JP": "ja-JP.126e0816001be6db.js",
+    "ko-KR": "ko-KR.c414b82fddd0f9fb.js",
+    "ms-MY": "ms-MY.685409dfdae84660.js",
+    "pt-BR": "pt-BR.8505158ae6d4b1d3.js",
+    "ru-RU": "ru-RU.668e8392ed705e75.js",
+    "th-TH": "th-TH.bb89a7542c3ae628.js",
+    "tr-TR": "tr-TR.93098a43b0fcfb28.js",
+    "uz-UZ": "uz-UZ.1a1bbbb42092551a.js",
+    "vi-VN": "vi-VN.15d5c3090c6e2716.js",
+    "zh-CN": "zh-CN.ea225bfa8de05b56.js",
+    "zh-HK": "zh-HK.195546f4bd787569.js",
+    "zh-TW": "zh-TW.adf6a21af19f710a.js"
+  },
+  "pathPrefix": "/ccm-vmok/web/office/lang/"
+}
